@@ -38,3 +38,8 @@ if __name__ == "__main__":
     # Prueba 4: US-02 Escenario 2 (Coordenada incompleta)
     bad_spawn_code = 'level "Test" {\n    spawn Enemy at (10)\n}'
     run_test("US-02 Escenario 2: Coordenada incompleta en spawn", bad_spawn_code)
+
+    # Prueba extra: Segundo archivo válido (nivel_castillo.egame)
+    with open("nivel_castillo.egame", "r", encoding="utf-8") as f:
+        castillo_code = f.read()
+    run_test("Nivel Válido 2: Castillo Subterráneo", castillo_code)

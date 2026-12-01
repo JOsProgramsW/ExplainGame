@@ -1,0 +1,12 @@
+// Segundo nivel de prueba válido - Escenario Castillo
+level "Castillo Subterraneo" {
+    grid_size: (250, 120)
+    gravity: 12
+
+    spawn PlayerStart at (10, 15)
+    spawn Guard at (60, 15)
+    spawn Guard at (110, 15)
+    spawn Trap at (85, 10)
+    spawn Chest at (200, 20)
+    spawn Boss at (235, 15)
+}

@@ -23,8 +23,8 @@ class Lexer:
         ("COMMENT",    r"//[^\r\n]*"),
         ("NEWLINE",    r"\n"),
         ("SKIP",       r"[ \t\r]+"),
-        ("FLOAT",      r"\d+\.\d+"),
-        ("INTEGER",    r"\d+"),
+        ("FLOAT",      r"-?\d+\.\d+"),
+        ("INTEGER",    r"-?\d+"),
         ("STRING",     r'"[^"\r\n]*"'),
         ("IDENTIFIER", r"[a-zA-Z_][a-zA-Z0-9_]*"),
         ("LBRACE",     r"\{"),
@@ -33,7 +33,7 @@ class Lexer:
         ("RPAREN",     r"\)"),
         ("COLON",      r":"),
         ("COMMA",      r","),
-        ("MISMATCH",   r"."),  # Cualquier carácter no reconocido
+        ("MISMATCH",   r"."),
     ]
 
     def __init__(self, source_code):
@@ -63,7 +63,7 @@ class Lexer:
                 if kind == "IDENTIFIER" and value in self.KEYWORDS:
                     kind = value.upper()
                 elif kind == "STRING":
-                    value = value[1:-1]  # Quitar comillas
+                    value = value[1:-1]
                 elif kind == "INTEGER":
                     value = int(value)
                 elif kind == "FLOAT":

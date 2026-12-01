@@ -1,0 +1,18 @@
+// Programa mínimo completo - Sprint 2 (AST + Propiedades de Entidad)
+level "Cueva de Cristal" {
+    grid_size: (120, 60)
+    gravity: -9.8
+
+    spawn PlayerStart at (5, 10) {
+        health: 100
+        speed: 5.0
+    }
+
+    spawn Goblin at (45, 10) {
+        health: 80
+        speed: 3.5
+        patrol: "horizontal"
+    }
+
+    spawn Coin at (60, 15)
+}
