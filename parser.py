@@ -1,4 +1,4 @@
-from ast_nodes import LevelNode, EntityNode
+from ast_nodes import LevelNode, EntityNode, ZoneNode
 
 class SyntaxErrorDSL(Exception):
     def __init__(self, message, token):
@@ -39,9 +39,11 @@ class Parser:
                 level_node.gravity = self._parse_gravity()
             elif self.current.type == "SPAWN":
                 level_node.entities.append(self._parse_spawn())
+            elif self.current.type == "ZONE":
+                level_node.zones.append(self._parse_zone())
             else:
                 raise SyntaxErrorDSL(
-                    "Sentencia desconocida. Se esperaba 'grid_size', 'gravity' o 'spawn'",
+                    "Sentencia desconocida. Se esperaba 'grid_size', 'gravity', 'spawn' o 'zone'",
                     self.current
                 )
 
@@ -78,34 +80,47 @@ class Parser:
         y = self.consume("INTEGER", "La coordenada Y debe ser un entero").value
         self.consume("RPAREN", "Se esperaba ')' después de la coordenada Y")
 
-        # US-03: Bloque opcional de propiedades { clave: valor ... }
-        properties = {}
-        if self.current.type == "LBRACE":
-            properties = self._parse_property_block()
+        properties = self._parse_property_block() if self.current.type == "LBRACE" else {}
 
         return EntityNode(
-            entity_type=entity_type,
-            x=x,
-            y=y,
-            properties=properties,
-            line=spawn_tok.line,
-            column=spawn_tok.column
+            entity_type=entity_type, x=x, y=y,
+            properties=properties, line=spawn_tok.line, column=spawn_tok.column
+        )
+
+    def _parse_zone(self):
+        zone_tok = self.consume("ZONE")
+        name = self.consume("STRING", "Se esperaba el nombre de la zona entre comillas").value
+        self.consume("FROM", "Se esperaba 'from' después del nombre de la zona")
+        self.consume("LPAREN", "Se esperaba '(' para coordenada inicial")
+        x1 = self.consume("INTEGER", "Coordenada inicial X debe ser entero").value
+        self.consume("COMMA", "Se esperaba ',' entre X1 y Y1")
+        y1 = self.consume("INTEGER", "Coordenada inicial Y debe ser entero").value
+        self.consume("RPAREN", "Se esperaba ')' tras coordenada inicial")
+
+        self.consume("TO", "Se esperaba 'to' para definir el límite de la zona")
+        self.consume("LPAREN", "Se esperaba '(' para coordenada final")
+        x2 = self.consume("INTEGER", "Coordenada final X debe ser entero").value
+        self.consume("COMMA", "Se esperaba ',' entre X2 y Y2")
+        y2 = self.consume("INTEGER", "Coordenada final Y debe ser entero").value
+        self.consume("RPAREN", "Se esperaba ')' tras coordenada final")
+
+        properties = self._parse_property_block() if self.current.type == "LBRACE" else {}
+
+        return ZoneNode(
+            name=name, start=(x1, y1), end=(x2, y2),
+            properties=properties, line=zone_tok.line, column=zone_tok.column
         )
 
     def _parse_property_block(self):
         self.consume("LBRACE")
         props = {}
         while self.current.type not in ("RBRACE", "EOF"):
-            key = self.consume("IDENTIFIER", "Se esperaba el nombre de la propiedad (ej. health, speed)").value
-            self.consume("COLON", f"Se esperaba ':' después de la propiedad '{key}'")
-            
+            key = self.consume("IDENTIFIER", "Se esperaba el nombre de la propiedad").value
+            self.consume("COLON", f"Se esperaba ':' después de '{key}'")
             if self.current.type in ("INTEGER", "FLOAT", "STRING"):
                 props[key] = self.current.value
                 self.pos += 1
             else:
-                raise SyntaxErrorDSL(
-                    f"Valor no válido para la propiedad '{key}'. Se esperaba número o texto",
-                    self.current
-                )
-        self.consume("RBRACE", "Se esperaba '}' para cerrar el bloque de propiedades de la entidad")
+                raise SyntaxErrorDSL(f"Valor inválido para '{key}'", self.current)
+        self.consume("RBRACE", "Se esperaba '}' para cerrar el bloque de propiedades")
         return props

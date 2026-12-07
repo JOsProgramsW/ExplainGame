@@ -1,0 +1,8 @@
+Ejecuta el compilador CLI
+
+python main.py ejemplos/nivel_bosque.egame
+python main.py ejemplos/nivel_mazmorra.egame
+
+Corre toda la suite de pruebas unitarias (Sprint 2 + Sprint 3):
+
+python -m unittest discover -s tests -v

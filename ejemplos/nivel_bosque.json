@@ -1,0 +1,78 @@
+{
+    "level_name": "Bosque Esmeralda",
+    "grid_size": {
+        "width": 150,
+        "height": 80
+    },
+    "gravity": -9.8,
+    "zones": [
+        {
+            "name": "Aldea Segura",
+            "bounds": {
+                "from": {
+                    "x": 0,
+                    "y": 0
+                },
+                "to": {
+                    "x": 30,
+                    "y": 40
+                }
+            },
+            "properties": {
+                "type": "safe_zone",
+                "music": "peaceful_flute"
+            }
+        },
+        {
+            "name": "Pantano Venenoso",
+            "bounds": {
+                "from": {
+                    "x": 60,
+                    "y": 0
+                },
+                "to": {
+                    "x": 120,
+                    "y": 35
+                }
+            },
+            "properties": {
+                "type": "hazard",
+                "damage_per_sec": 5
+            }
+        }
+    ],
+    "entities": [
+        {
+            "type": "PlayerStart",
+            "position": {
+                "x": 10,
+                "y": 15
+            },
+            "properties": {
+                "health": 100,
+                "speed": 5.5
+            }
+        },
+        {
+            "type": "Goblin",
+            "position": {
+                "x": 75,
+                "y": 15
+            },
+            "properties": {
+                "health": 60,
+                "speed": 3.0
+            }
+        },
+        {
+            "type": "Chest",
+            "position": {
+                "x": 140,
+                "y": 20
+            },
+            "properties": {
+                "loot": "Espada de Hierro"
+            }
+        }
+    ]
+}

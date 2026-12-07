@@ -1,0 +1,29 @@
+// Ejemplo Beta 1: Nivel de aventura con zonas seguras y combate
+level "Bosque Esmeralda" {
+    grid_size: (150, 80)
+    gravity: -9.8
+
+    zone "Aldea Segura" from (0, 0) to (30, 40) {
+        type: "safe_zone"
+        music: "peaceful_flute"
+    }
+
+    zone "Pantano Venenoso" from (60, 0) to (120, 35) {
+        type: "hazard"
+        damage_per_sec: 5
+    }
+
+    spawn PlayerStart at (10, 15) {
+        health: 100
+        speed: 5.5
+    }
+
+    spawn Goblin at (75, 15) {
+        health: 60
+        speed: 3.0
+    }
+
+    spawn Chest at (140, 20) {
+        loot: "Espada de Hierro"
+    }
+}

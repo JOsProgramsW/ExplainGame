@@ -1,30 +1,38 @@
+import sys
+import os
 from lexer import Lexer, LexicalError
 from parser import Parser, SyntaxErrorDSL
 from semantics import SemanticValidator, SemanticError
+from exporter import JSONExporter
+
+def compile_file(input_path):
+    if not os.path.exists(input_path):
+        print(f"[Error] No se encontró el archivo: '{input_path}'")
+        sys.exit(1)
+
+    with open(input_path, "r", encoding="utf-8") as f:
+        source = f.read()
+
+    tokens = Lexer(source).tokenize()
+    ast = Parser(tokens).parse()
+    SemanticValidator().validate(ast)
+
+    output_path = os.path.splitext(input_path)[0] + ".json"
+    JSONExporter.export(ast, output_path)
+
+    print("=== COMPILACIÓN EXITOSA — EXPLAIN GAME BETA (SPRINT 3) ===")
+    print(f"Archivo origen : {input_path}")
+    print(f"Nivel compilado: {ast}")
+    print(f"Salida JSON    : {output_path}")
 
 def main():
-    archivo = "nivel_sprint2.egame"
+    # US-06: Soporte de argumento por consola o archivo demo por defecto
+    target = sys.argv[1] if len(sys.argv) > 1 else "ejemplos/nivel_bosque.egame"
     try:
-        with open(archivo, "r", encoding="utf-8") as f:
-            source = f.read()
-
-        # 1. Análisis Léxico
-        tokens = Lexer(source).tokenize()
-
-        # 2. Análisis Sintáctico y Construcción del AST (TECH-02, US-03, US-04)
-        ast = Parser(tokens).parse()
-
-        # 3. Validación Semántica
-        SemanticValidator().validate(ast)
-
-        print("=== COMPILACIÓN EXITOSA (SPRINT 2) ===")
-        print(f"Nodo Raíz AST: {ast}\n")
-        print("Árbol de Entidades:")
-        for idx, ent in enumerate(ast.entities, start=1):
-            print(f"  {idx}. {ent}")
-
+        compile_file(target)
     except (LexicalError, SyntaxErrorDSL, SemanticError) as e:
-        print(f"ERROR DURANTE LA COMPILACIÓN:\n  {e}")
+        print(f"ERROR DE COMPILACIÓN:\n  {e}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

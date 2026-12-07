@@ -17,6 +17,7 @@ class TestExplainGameSprint2(unittest.TestCase):
         level "Test" {
             grid_size: (50, 50)
             gravity: -9.8
+            spawn PlayerStart at (1, 1)
             spawn Goblin at (20, 5) {
                 health: 100
                 speed: 3.5
@@ -27,9 +28,9 @@ class TestExplainGameSprint2(unittest.TestCase):
         ast = self.compile_code(code)
         self.assertEqual(ast.name, "Test")
         self.assertEqual(ast.gravity, -9.8)
-        self.assertEqual(len(ast.entities), 2)
-        self.assertEqual(ast.entities[0].properties["health"], 100)
-        self.assertEqual(ast.entities[1].properties, {})
+        self.assertEqual(len(ast.entities), 3)
+        self.assertEqual(ast.entities[1].properties["health"], 100)
+        self.assertEqual(ast.entities[2].properties, {})
 
     def test_syntax_error_line_column(self):
         """US-04: Reporta error sintáctico con línea y columna exacta."""

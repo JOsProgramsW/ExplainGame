@@ -1,0 +1,18 @@
+// Ejemplo Beta 2: Arena de Jefe Final
+level "Cripta del Rey" {
+    grid_size: (100, 100)
+    gravity: -12.0
+
+    zone "Arena Principal" from (10, 10) to (90, 90) {
+        locked: "true"
+    }
+
+    spawn PlayerStart at (20, 50) {
+        health: 150
+    }
+
+    spawn BossNecromancer at (80, 50) {
+        health: 500
+        phase: 1
+    }
+}

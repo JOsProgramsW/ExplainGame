@@ -17,7 +17,7 @@ class Token:
         return f"Token({self.type}, {repr(self.value)}, L:{self.line}, C:{self.column})"
 
 class Lexer:
-    KEYWORDS = {"level", "grid_size", "gravity", "spawn", "at"}
+    KEYWORDS = {"level", "grid_size", "gravity", "spawn", "at", "zone", "from", "to"}
 
     TOKEN_SPECS = [
         ("COMMENT",    r"//[^\r\n]*"),
