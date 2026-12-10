@@ -1,0 +1,29 @@
+// PRUEBA 01: Escenario de exploracion con zonas seguras y peligrosas
+level "Bosque Encantado" {
+    grid_size: (120, 80)
+    gravity: -9.8
+
+    zone "Aldea Segura" from (5, 5) to (30, 25) {
+        type: "safe_zone"
+        music: "village_theme"
+    }
+
+    zone "Pantano Toxico" from (65, 10) to (100, 45) {
+        type: "hazard"
+        damage_per_sec: 5
+    }
+
+    spawn PlayerStart at (10, 10) {
+        health: 100
+        speed: 5.5
+    }
+
+    spawn Goblin at (75, 20) {
+        health: 60
+        patrol: "horizontal"
+    }
+
+    spawn Chest at (20, 15) {
+        loot: "health_potion"
+    }
+}

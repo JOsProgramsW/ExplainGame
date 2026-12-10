@@ -1,0 +1,37 @@
+// PRUEBA 03: Nivel de plataformas con varias entidades
+level "Ruinas del Cielo" {
+    grid_size: (160, 90)
+    gravity: -9.8
+
+    zone "Zona de Inicio" from (0, 0) to (35, 30) {
+        type: "safe_zone"
+    }
+
+    zone "Abismo" from (60, 0) to (110, 20) {
+        type: "hazard"
+        damage_per_sec: 100
+    }
+
+    zone "Santuario" from (120, 45) to (155, 85) {
+        type: "checkpoint"
+    }
+
+    spawn PlayerStart at (8, 8) {
+        health: 100
+        speed: 7.5
+    }
+
+    spawn MovingPlatform at (45, 25) {
+        speed: 3
+        direction: "vertical"
+    }
+
+    spawn Coin at (50, 40) {
+        value: 10
+    }
+
+    spawn FlyingEnemy at (130, 60) {
+        health: 40
+        patrol: "circular"
+    }
+}

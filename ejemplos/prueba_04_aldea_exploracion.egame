@@ -1,0 +1,42 @@
+// PRUEBA 04: Escenario amplio de exploracion y recoleccion
+level "Aldea de la Frontera" {
+    grid_size: (200, 120)
+    gravity: -9.8
+
+    zone "Mercado" from (10, 10) to (55, 40) {
+        type: "safe_zone"
+        music: "town_theme"
+    }
+
+    zone "Bosque Exterior" from (80, 15) to (145, 90) {
+        type: "exploration"
+        difficulty: 2
+    }
+
+    zone "Cueva de Cristal" from (155, 20) to (190, 75) {
+        type: "dungeon"
+        light_level: 0.3
+    }
+
+    spawn PlayerStart at (20, 20) {
+        health: 100
+        speed: 5
+    }
+
+    spawn Merchant at (35, 25) {
+        shop: "general_store"
+    }
+
+    spawn Wolf at (100, 50) {
+        health: 75
+        damage: 12
+    }
+
+    spawn Crystal at (175, 40) {
+        value: 50
+    }
+
+    spawn TreasureChest at (185, 65) {
+        loot: "rare_gem"
+    }
+}
