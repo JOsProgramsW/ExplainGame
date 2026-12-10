@@ -8,12 +8,29 @@ Lenguaje de Dominio Específico (DSL) declarativo desarrollado bajo metodología
 - **Development Team (Lexer/Parser):** Miguel Alexander Camacho Lopez
 - **Development Team (AST/Runtime):** Jose Carlos Hernandez Alvarez
 
-## Estructura del Proyecto (Sprint 1)
+## Estructura del Proyecto (v1.0.0)
 - `lexer.py`: Analizador léxico con rastreo de línea y columna (`TECH-01`).
-- `parser_sprint1.py`: Analizador sintáctico base para bloques `level` y `spawn` (`US-01`, `US-02`).
-- `nivel_valido.egame`: Script de ejemplo escrito en Explain Game.
-- `main.py`: Suite de pruebas y validación de escenarios.
+- `parser.py`: Analizador sintáctico para bloques `level`, `zone` y `spawn` (`US-01`, `US-02`).
+- `ast_nodes.py`: Nodos del árbol de sintaxis abstracta (AST).
+- `semantics.py`: Validación semántica y espacial del nivel.
+- `exporter.py`: Exportador del AST validado a JSON (`TECH-04`).
+- `main.py`: CLI del compilador.
+- `ejemplos/`: Niveles de ejemplo escritos en Explain Game (`.egame`).
+- `tests/`: Pruebas unitarias de los Sprints 2 y 3.
 
 ## Ejecución
+Compilar un nivel (genera un `.json` junto al archivo de origen):
 ```bash
-python main.py
+python main.py ejemplos/nivel_bosque.egame
+python main.py ejemplos/nivel_mazmorra.egame
+```
+
+Ver la versión del compilador:
+```bash
+python main.py --version
+```
+
+Correr las pruebas unitarias:
+```bash
+python -m unittest discover -s tests -v
+```
