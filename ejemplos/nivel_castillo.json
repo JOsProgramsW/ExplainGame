@@ -1,0 +1,59 @@
+{
+    "level_name": "Castillo Subterraneo",
+    "grid_size": {
+        "width": 250,
+        "height": 120
+    },
+    "gravity": 12.0,
+    "zones": [],
+    "entities": [
+        {
+            "type": "PlayerStart",
+            "position": {
+                "x": 10,
+                "y": 15
+            },
+            "properties": {}
+        },
+        {
+            "type": "Guard",
+            "position": {
+                "x": 60,
+                "y": 15
+            },
+            "properties": {}
+        },
+        {
+            "type": "Guard",
+            "position": {
+                "x": 110,
+                "y": 15
+            },
+            "properties": {}
+        },
+        {
+            "type": "Trap",
+            "position": {
+                "x": 85,
+                "y": 10
+            },
+            "properties": {}
+        },
+        {
+            "type": "Chest",
+            "position": {
+                "x": 200,
+                "y": 20
+            },
+            "properties": {}
+        },
+        {
+            "type": "Boss",
+            "position": {
+                "x": 235,
+                "y": 15
+            },
+            "properties": {}
+        }
+    ]
+}
